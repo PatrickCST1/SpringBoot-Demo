@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: userservice-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ehneihionothoEPTOHIOLETNHET
+      MYSQL_DATABASE: userdb
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    container_name: userservice-adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:
